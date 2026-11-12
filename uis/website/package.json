@@ -1,0 +1,30 @@
+{
+  "name": "nexova-website",
+  "version": "1.0.0",
+  "description": "Nexova - Consultora de recursos humanos | Sitio web responsivo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "http-server -c-1 -o -p 8000",
+    "lighthouse": "lighthouse index.html --view",
+    "lighthouse:ci": "lighthouse index.html --output=html --output-path=./LIGHTHOUSE_REPORT.html"
+  },
+  "keywords": [
+    "headhunting",
+    "recursos-humanos",
+    "outsourcing",
+    "formación-corporativa",
+    "nextova"
+  ],
+  "author": "Nexova",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "vite": "^5.0.0",
+    "http-server": "^14.1.1",
+    "lighthouse": "^12.0.0"
+  }
+}
