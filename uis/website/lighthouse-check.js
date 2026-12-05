@@ -50,7 +50,15 @@ async function runLighthouse() {
     fs.writeFileSync('./LIGHTHOUSE_REPORT.json', jsonReport);
 
     // Parsear JSON para mostrar scores
-    const scores = JSON.parse(jsonReport).categories;
+    const report = JSON.parse(jsonReport);
+    if (report.runtimeError) {
+      throw new Error(report.runtimeError.message);
+    }
+    const scores = report.categories;
+    if (!scores || Object.values(scores).length === 0 ||
+        Object.values(scores).some(category => !Number.isFinite(category.score))) {
+      throw new Error('Lighthouse no pudo calcular todas las puntuaciones. Revisa los reportes.');
+    }
 
     console.log('📊 Resultados Lighthouse:\n');
     console.log('┌──────────────────────┬────────┐');
@@ -79,7 +87,7 @@ async function runLighthouse() {
 
   } catch (error) {
     console.error('❌ Error al ejecutar Lighthouse:', error.message);
-    process.exit(1);
+    process.exitCode = 1;
   } finally {
     if (chrome) {
       await chrome.kill();
