@@ -4,8 +4,12 @@ import type { Candidate } from "../types/models";
  * Validates a candidate's full name.
  */
 export function isValidFullName(fullName: string): boolean {
-  return fullName.trim().split(/\s+/).length >= 2;
-}
+  const normalizedName = fullName.trim();
+
+  if (!normalizedName) return false;
+
+  return normalizedName.split(/\s+/).length >= 2;
+} 
 
 /**
  * Validates an email address.
